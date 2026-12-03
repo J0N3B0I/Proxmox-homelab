@@ -1,0 +1,128 @@
+{
+  "reviewed_at_utc": "2026-12-03T03:15:01.523299+00:00",
+  "local_review_date": "2026-12-02",
+  "scope": [
+    "Proxmox host listeners and firewall",
+    "Media container host and Docker published ports",
+    "Wazuh VM listeners and guest firewall",
+    "FIM practice VM listeners and network restrictions"
+  ],
+  "change": "Removed Wazuh TCP 1515 and 55000 from whole-LAN IPv4/IPv6 allow rules; added a Proxmox-host IPv4 exception",
+  "lan_ipv4_before": {
+    "22": true,
+    "443": true,
+    "1514": true,
+    "1515": true,
+    "55000": true,
+    "9200": false,
+    "9300": false
+  },
+  "lan_ipv4_after": {
+    "22": true,
+    "443": true,
+    "1514": true,
+    "1515": false,
+    "55000": false,
+    "9200": false,
+    "9300": false
+  },
+  "lan_source_checks": {
+    "ipv4": [
+      {
+        "22": true,
+        "443": true,
+        "1514": true,
+        "1515": false,
+        "55000": false,
+        "9200": false,
+        "9300": false
+      }
+    ],
+    "ipv6": [
+      {
+        "22": true,
+        "443": false,
+        "1514": false,
+        "1515": false,
+        "55000": false,
+        "9200": false,
+        "9300": false
+      },
+      {
+        "22": true,
+        "443": false,
+        "1514": false,
+        "1515": false,
+        "55000": false,
+        "9200": false,
+        "9300": false
+      }
+    ]
+  },
+  "proxmox_to_manager": {
+    "1514": true,
+    "1515": true,
+    "55000": true
+  },
+  "manager_local_connections": {
+    "1514": true,
+    "1515": true,
+    "55000": true,
+    "9200": true,
+    "9300": true
+  },
+  "dashboard_api_functional_check": {
+    "dashboard_configured_API_credentials_work": true,
+    "agents_returned": 5,
+    "active_remote_agents": 4
+  },
+  "media_container_identities_preserved": 13,
+  "media_http_checks": {
+    "homarr": 200,
+    "jellyfin": 200,
+    "seerr": 200,
+    "radarr": 200,
+    "sonarr": 200,
+    "prowlarr": 200,
+    "qbittorrent": 200,
+    "bazarr": 200,
+    "cleanuparr": 200
+  },
+  "central_wazuh_services_active": 4,
+  "fim_test_events": [
+    {
+      "operation": "create",
+      "rule_id": "554",
+      "realtime": true,
+      "manager_and_indexed_alert_verified": true,
+      "event_identifiers_match": true,
+      "content_hash_matched_if_present": true
+    },
+    {
+      "operation": "modify",
+      "rule_id": "550",
+      "realtime": true,
+      "manager_and_indexed_alert_verified": true,
+      "event_identifiers_match": true,
+      "content_hash_matched_if_present": true
+    },
+    {
+      "operation": "delete",
+      "rule_id": "553",
+      "realtime": true,
+      "manager_and_indexed_alert_verified": true,
+      "event_identifiers_match": true,
+      "content_hash_matched_if_present": true
+    }
+  ],
+  "firewall_compile_passed": true,
+  "firewall_running_without_pending_changes": true,
+  "services_restarted_for_change": false,
+  "tailscale_serve_and_funnel": "No configurations on inspected host, media container, or Wazuh VM",
+  "limitations": [
+    "No independent internet-side scan or router port-forward audit",
+    "No full TCP-range discovery scan; enumerated live listeners and probed relevant ports",
+    "Not a package/CVE remediation or full application-authentication audit",
+    "Raspberry Pi agent status checked, but its own listener inventory was not audited"
+  ]
+}

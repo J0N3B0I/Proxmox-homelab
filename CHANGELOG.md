@@ -1,5 +1,13 @@
 # Homelab change log
 
+## 2026-12-02
+
+### Restricted Wazuh API and enrollment exposure
+
+Reviewed live listeners on the host, media container/Docker stack, Wazuh VM, and FIM guest. Removed TCP 1515/55000 from Wazuh's whole-LAN IPv4 and IPv6 firewall allows and retained a narrow IPv4 exception for the Proxmox host. Local dashboard API, private remote access, enrolled-agent reports, and normal LAN dashboard access remain available. No services or guests were restarted.
+
+Verified before/after LAN probes, IPv6 denial checks, retained host/local access, successful dashboard-credential API access, four active remote agents, all 13 unchanged media container identities, nine successful HTTP checks, four active central services, and fresh indexed create/modify/delete alerts. Router forwarding and independent internet-side reachability were not audited. See the [review and evidence](docs/port-review-2026-12-02.md).
+
 ## 2026-11-24
 
 ### Complete plain-English Wazuh process guide
